@@ -48,6 +48,16 @@ Official course leaderboard: **100 held-out messages** (24 standard, 76 hard), n
 
 The base model row is the class baseline scorecard ([`results/baseline_scorecard.md`](results/baseline_scorecard.md)); our row is the leaderboard's score for 1795741468, which meets the 75% pass mark. Our model's answers to the 100 messages are in [`results/leaderboard_predictions.jsonl`](results/leaderboard_predictions.jsonl). One message is 1 point, so differences of a few points can be luck.
 
+**Training runs (course leaderboard, 100 messages)**
+
+| Run | Model | Training data | Examples | All three correct | Category | Urgency | needs_human recall | JSON only | Hard |
+|---|---|---|---|---|---|---|---|---|---|
+| First tuning | 1795594674 | Class data only (`train_raw.jsonl` + `data_starter.xlsx`) | 207 | 42% | 82% | 72% | 38% | 100% | 50% |
+| **Final** | **1795741468** | Class data + 787 rows we added ([`data/train_chat_v6_merged.jsonl`](data/train_chat_v6_merged.jsonl)) | 994 | **75%** | 94% | 91% | 78% | 99% | 75% |
+| Change | | | +787 | **+33** | +12 | +19 | +40 | −1 | +25 |
+
+With only the 207 class examples, the first model already answered in clean JSON but missed most cases that need a person (recall 38%). Adding 787 of our own examples (including Chinese, Tamil, Hindi, Spanish and French messages, which the class data does not have) raised the score from 42% to 75%, with the biggest gains in needs_human recall (+40) and hard cases (+25).
+
 On the 50 labelled class test messages (`data/test_raw.jsonl`) the same model scores **94%** all three correct (47/50), category 100%, urgency 94%, needs_human recall 95%, JSON only 100% ([`results/report.md`](results/report.md)).
 
 ## Quick start
